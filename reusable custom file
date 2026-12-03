@@ -1,0 +1,58 @@
+
+import SwiftUI
+
+struct ContentView: View {
+    var body: some View {
+        VStack(spacing: 20) {
+            ProfileCard(
+                name: "Arun",
+                role: "iOS Developer",
+                color: .blue
+            )
+
+            ProfileCard(
+                name: "Priya",
+                role: "UI Designer",
+                color: .purple
+            )
+        }
+        .padding()
+    }
+}
+
+struct ProfileCard: View {
+    let name: String
+    let role: String
+    let color: Color
+
+    var body: some View {
+        HStack(spacing: 15) {
+            Image(systemName: "person.fill")
+                .font(.largeTitle)
+                .foregroundColor(.white)
+                .frame(width: 60, height: 60)
+                .background(color)
+                .clipShape(Circle())
+
+            VStack(alignment: .leading) {
+                Text(name)
+                    .font(.headline)
+
+                Text(role)
+                    .foregroundColor(.secondary)
+            }
+
+            Spacer()
+
+            Image(systemName: "chevron.right")
+                .foregroundColor(.gray)
+        }
+        .padding()
+        .background(Color.gray.opacity(0.1))
+        .clipShape(RoundedRectangle(cornerRadius: 15))
+    }
+}
+
+#Preview {
+    ContentView()
+}
